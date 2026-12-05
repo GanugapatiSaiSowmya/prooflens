@@ -21,6 +21,7 @@ if (SITE.rapidApiUrl) {
 if (SITE.edgeStoreUrl) $("storeLinks").append(link(SITE.edgeStoreUrl, "Add to Edge"));
 if (SITE.chromeStoreUrl) $("storeLinks").append(link(SITE.chromeStoreUrl, "Add to Chrome"));
 if (!SITE.edgeStoreUrl && !SITE.chromeStoreUrl) $("storeLinks").textContent = "Coming soon to Chrome and Edge.";
+if (SITE.contactEmail) { $("contactWrap").append("· "); const m = document.createElement("a"); m.href = `mailto:${SITE.contactEmail}`; m.textContent = SITE.contactEmail; $("contactWrap").append(m); }
 if (SITE.supportUrl) { $("supportWrap").append(" · "); $("supportWrap").append(link(SITE.supportUrl, "Buy me a coffee ☕", "")); }
 if (SITE.apiBase) $("urlForm").hidden = false;
 
