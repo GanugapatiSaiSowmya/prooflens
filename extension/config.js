@@ -1,10 +1,13 @@
-// ✏️ EDIT after creating your Gumroad product (see DEPLOY.md).
+// ✏️ EDIT after setting up payments (see DEPLOY.md).
 export const CONFIG = {
-  // Gumroad product ID (Product → Content → "License key" section shows it).
-  // While this is "", auto-scan is unlocked for everyone (handy for testing).
+  // Which service sells Pro licence keys: "dodo" (Dodo Payments, works for Indian bank accounts) or "gumroad".
+  licenseProvider: "dodo",
+  // Turn the Pro paywall on once your product is live. While false, auto-scan is unlocked for everyone.
+  paywallEnabled: false,
+  // Gumroad only: product ID from the product's licence-key block.
   gumroadProductId: "",
-  // Your Gumroad product page, shown as the "Get Pro" button.
+  // Your Pro checkout / product page, shown as the "Get Pro" button.
   proUrl: "",
-  // Your website (GitHub Pages / Cloudflare Pages URL).
-  websiteUrl: "",
+  // Your website (GitHub Pages URL).
+  websiteUrl: "https://ganugapatisaisowmya.github.io/prooflens/web/",
 };
