@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8" /><title>ProofLens</title>
+<style>
+  body { width: 300px; margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #15131a; background: #f6f3ee; }
+  header { padding: 14px 16px; background: #15131a; color: #fff; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+  main { padding: 14px 16px 16px; }
+  p { margin: 0 0 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #fffdf9; border: 1px solid #e2dcd2; border-radius: 12px; margin-bottom: 10px; }
+  .muted { color: #6c6676; font-size: 12px; }
+  .pill { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #5b3df5; color: #fff; margin-left: 6px; }
+  input[type=text] { width: 100%; box-sizing: border-box; padding: 9px 10px; border-radius: 10px; border: 1px solid #e2dcd2; font: inherit; margin-bottom: 8px; }
+  button, a.btn { font: inherit; font-weight: 600; padding: 8px 12px; border-radius: 10px; border: 0; background: #15131a; color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+  a.btn.alt { background: #5b3df5; }
+  #msg { min-height: 1.2em; }
+  [hidden] { display: none !important; }
+</style></head>
+<body>
+<header>🔍 ProofLens</header>
+<main>
+  <p><strong>Right-click any image</strong> → “Is this AI?” to check it. Everything runs on your device.</p>
+  <label class="row">
+    <span>Auto-badge images <span class="pill">PRO</span><br /><span class="muted">Checks pictures as you scroll</span></span>
+    <input type="checkbox" id="auto" />
+  </label>
+  <section id="licence" hidden>
+    <p class="muted" id="proText">Unlock auto-badges with a one-time Pro licence.</p>
+    <a id="buy" class="btn alt" target="_blank" hidden>Get Pro</a>
+    <div style="margin-top:10px">
+      <input type="text" id="key" placeholder="Paste your licence key" />
+      <button id="activate">Activate</button>
+    </div>
+  </section>
+  <p id="msg" class="muted"></p>
+  <p class="muted" id="siteWrap" hidden><a id="site" target="_blank">Open the web checker →</a></p>
+</main>
+<script type="module" src="popup.js"></script>
+</body></html>

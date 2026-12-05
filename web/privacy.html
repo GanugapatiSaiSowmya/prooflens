@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy · ProofLens</title><link rel="stylesheet" href="styles.css" /><link rel="icon" href="favicon.png" /></head>
+<body><header class="top"><a class="brand" href="./"><span class="lens"></span>ProofLens</a></header>
+<main class="doc">
+<h1>Privacy Policy</h1>
+<p class="muted">Last updated: December 2026</p>
+<h2>Website</h2>
+<p>When you check an image you uploaded, the image is analysed entirely inside your browser. It is not sent to us or to anyone else. The only file your browser downloads is the detection model, served by Hugging Face.</p>
+<p>If you use “check by link”, the link you enter is sent to our API server, which downloads that image, analyses it, and discards it. We do not store the image or the link.</p>
+<h2>Browser extension</h2>
+<p>The extension analyses images on your device. When you ask it to check an image, or when auto-scan is on, it downloads that image from the website that hosts it, in the same way your browser already does, and analyses it locally. Images and browsing history are never sent to us.</p>
+<p>If you enter a Pro licence key, the key is sent to Gumroad (our payment provider) to confirm that it is valid. Settings are kept in your browser's extension storage.</p>
+<h2>API</h2>
+<p>Images sent to the API are processed in memory and deleted immediately after the response. We keep basic request counts (API key or IP address, and a timestamp) to enforce usage limits.</p>
+<h2>No selling of data</h2>
+<p>We don't sell or share personal data, and we don't use your images to train models.</p>
+<h2>Contact</h2>
+<p>Questions? Email <span id="mail">the address listed on our website</span>.</p>
+</main>
+<script type="module">import { SITE } from "./js/site-config.js"; if (SITE.contactEmail) document.getElementById("mail").textContent = SITE.contactEmail;</script>
+</body></html>

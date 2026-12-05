@@ -1,0 +1,26 @@
+.prooflens-badge {
+  position: absolute !important;
+  z-index: 2147483646 !important;
+  font: 700 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  padding: 6px 9px !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+  background: #15131a !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+  pointer-events: auto !important;
+  cursor: help !important;
+  letter-spacing: 0.01em !important;
+  white-space: nowrap !important;
+}
+.prooflens-badge.pl-ai { background: #e5484d !important; }
+.prooflens-badge.pl-maybe { background: #f07c26 !important; }
+.prooflens-badge.pl-unsure { background: #7d725e !important; }
+.prooflens-badge.pl-real { background: #2a9d6f !important; }
+.prooflens-badge.pl-pending { background: #5b3df5 !important; opacity: 0.9 !important; }
+.prooflens-badge.pl-error { background: #6c6676 !important; }
+.prooflens-toast {
+  position: fixed !important; z-index: 2147483647 !important; bottom: 24px !important; right: 24px !important;
+  max-width: 360px !important; padding: 12px 16px !important; border-radius: 12px !important;
+  background: #15131a !important; color: #fff !important; font: 500 14px/1.4 system-ui, sans-serif !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3) !important;
+}

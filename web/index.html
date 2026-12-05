@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ProofLens — Is this photo AI-generated? Free, private checker</title>
+  <meta name="description" content="Check if an image is AI-generated in seconds. Free, runs entirely in your browser, your photo is never uploaded. Browser extension and API available." />
+  <meta property="og:title" content="ProofLens — Is this photo AI?" />
+  <meta property="og:description" content="Free AI-image checker that runs on your device. Your photo never leaves your browser." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><span class="lens" aria-hidden="true"></span>ProofLens</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#extension">Extension</a>
+      <a href="#api">API</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">Free · Private · No sign-up</p>
+      <h1>Is this photo <em>real</em>, or made by AI?</h1>
+      <p class="sub">Drop an image and get an answer in seconds. The check runs <strong>inside your browser</strong>. Your photo is never uploaded anywhere.</p>
+
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose an image to check">
+        <input id="file" type="file" accept="image/*" hidden />
+        <div class="drop-inner">
+          <div class="drop-icon" aria-hidden="true">⬆</div>
+          <p><strong>Drop an image here</strong>, <u>browse</u>, or paste (Ctrl/⌘+V)</p>
+          <p class="hint">JPG, PNG, WebP · up to 25 MB</p>
+        </div>
+      </div>
+
+      <form id="urlForm" class="url-form" hidden>
+        <input id="urlInput" type="url" placeholder="…or paste an image link" required />
+        <button type="submit">Check link</button>
+      </form>
+
+      <p id="modelStatus" class="model-status" aria-live="polite"></p>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="result-img"><img id="preview" alt="Image being checked" /></div>
+      <div class="result-body">
+        <p class="verdict-label">Verdict</p>
+        <h2 id="verdict">…</h2>
+        <div class="meter" role="img" id="meterWrap" aria-label="AI probability">
+          <div class="meter-fill" id="meter"></div>
+          <div class="meter-ticks"><span>Real</span><span>Unsure</span><span>AI</span></div>
+        </div>
+        <p class="score"><span id="score">–</span> AI likelihood <span class="muted">(model score)</span></p>
+        <ul id="signals" class="signals"></ul>
+        <p class="disclaimer">This is a statistical estimate, not proof. Heavy editing, screenshots, compression and new AI generators can fool any detector, including this one. Don't use this result alone to accuse anyone.</p>
+        <div class="actions">
+          <button id="shareBtn" class="ghost">Copy result</button>
+          <button id="againBtn">Check another</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <h2>How it works</h2>
+      <div class="grid3">
+        <div><h3>1 · A trained detector</h3><p>A vision model trained on images from <strong>4,800+ AI generators</strong> (the Community Forensics research model, CVPR 2025) scores how AI-like the pixels look.</p></div>
+        <div><h3>2 · File clues</h3><p>We also scan the file for hidden labels that ChatGPT, Midjourney, Stable Diffusion, Firefly and others often leave behind, plus Content Credentials (C2PA).</p></div>
+        <div><h3>3 · Nothing leaves your device</h3><p>The model downloads once (about 37 MB) and runs locally with WebAssembly. No upload, no account, no tracking of your images.</p></div>
+      </div>
+    </section>
+
+    <section id="extension" class="band alt">
+      <div class="split">
+        <div>
+          <h2>Check any image on any website</h2>
+          <p>Install the ProofLens browser extension. <strong>Right-click any image → “Is this AI?”</strong> and a badge appears right on the picture.</p>
+          <p><strong>Pro:</strong> auto-badges every image on the pages you visit: Instagram, X, news sites, marketplaces, dating apps.</p>
+          <div class="store-links" id="storeLinks"></div>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-img"><span class="mock-badge ai">AI 92%</span></div>
+          <div class="mock-img real"><span class="mock-badge real">Real 8%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="api" class="band">
+      <h2>Developer API</h2>
+      <p>Screen user uploads for AI images in your app, marketplace or newsroom. One call, JSON back.</p>
+<pre><code>curl -X POST https://YOUR-API/v1/detect \
+  -H "X-API-Key: YOUR_KEY" \
+  -F "image=@photo.jpg"
+
+{
+  "ai_probability": 0.93,
+  "verdict": "likely_ai",
+  "label": "Likely AI-generated",
+  "metadata": { "ai_markers": [], "content_credentials": false }
+}</code></pre>
+      <p id="apiLinkWrap"></p>
+    </section>
+
+    <section id="pricing" class="band alt">
+      <h2>Pricing</h2>
+      <div class="grid3 plans">
+        <div class="plan"><h3>Web checker</h3><p class="price">Free</p><ul><li>Unlimited checks</li><li>Runs on your device</li><li>File-clue scan</li></ul></div>
+        <div class="plan featured"><h3>Extension Pro</h3><p class="price">₹149 <span>/ lifetime</span></p><ul><li>Auto-badge every image you scroll past</li><li>Right-click checks (free forever)</li><li>Supports an indie student developer</li></ul><a id="proBtn" class="btn" hidden>Get Pro</a></div>
+        <div class="plan"><h3>API</h3><p class="price">From $0</p><ul><li>Free tier for testing</li><li>Paid plans for volume</li><li>Upload or image-URL checks</li></ul><a id="apiBtn" class="btn ghost" hidden>See API plans</a></div>
+      </div>
+    </section>
+
+    <section class="band faq">
+      <h2>FAQ</h2>
+      <details><summary>How accurate is it?</summary><p>On research benchmarks the underlying model scores in the high 90s, but real-world accuracy is lower, especially for screenshots, heavily compressed social-media images, and brand-new generators. Treat “Inconclusive” as exactly that.</p></details>
+      <details><summary>Do you store my images?</summary><p>No. On this website the image never leaves your browser. The only download is the model itself.</p></details>
+      <details><summary>Why did a real photo score high?</summary><p>Heavy filters, beauty modes, upscalers and AI-powered phone processing can push scores up. A single score is never proof.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> ProofLens · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> <span id="supportWrap"></span></p>
+    <p class="muted">Detector: Community Forensics (Park &amp; Owens, CVPR 2025), MIT licence.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

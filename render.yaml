@@ -1,0 +1,21 @@
+# Render Blueprint: deploys the API on Render's free plan.
+# Render dashboard → New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: prooflens-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    healthCheckPath: /health
+    envVars:
+      - key: FREE_DAILY_LIMIT
+        value: "30"
+      - key: ORT_THREADS
+        value: "1"
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: API_KEYS            # comma-separated keys you sell directly (optional)
+        sync: false
+      - key: RAPIDAPI_PROXY_SECRET  # from RapidAPI Studio → your API → Gateway (optional)
+        sync: false
