@@ -4,7 +4,7 @@ export const SITE = {
   name: "ProofLens",
   // Your deployed API (Render), e.g. "https://prooflens-api.onrender.com".
   // Used for "check by URL". Leave "" to only allow uploads.
-  apiBase: "",
+  apiBase: "https://prooflens-api-rquu.onrender.com",
   // Where people can buy Extension Pro (Gumroad product page).
   proUrl: "",
   // Your API listing on RapidAPI.
