@@ -10,16 +10,16 @@ from PIL import Image, ImageOps
 
 Image.MAX_IMAGE_PIXELS = 60_000_000  # refuse decompression bombs
 
-MODEL_NAME = "Community Forensics ViT-S/384 (int8)"
+MODEL_NAME = "Detectra ViT-S/384"
 RESIZE, CROP = 440, 384
-MEAN = np.array([0.48145466, 0.4578275, 0.40821073], dtype=np.float32)
-STD = np.array([0.26862954, 0.26130258, 0.27577711], dtype=np.float32)
+MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 POSITIVE_MEANS_AI = os.getenv("POSITIVE_MEANS_AI", "true").lower() == "true"
 
 BANDS = [
     (0.8, "likely_ai", "Likely AI-generated"),
-    (0.55, "possibly_ai", "Possibly AI-generated"),
-    (0.3, "inconclusive", "Inconclusive"),
+    (0.65, "possibly_ai", "Possibly AI-generated"),
+    (0.35, "inconclusive", "Inconclusive"),
     (0.0, "likely_real", "Likely a real photo"),
 ]
 

@@ -6,8 +6,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Download the detector once at build time (~37 MB, int8 quantised).
-ARG MODEL_URL=https://huggingface.co/onnx-community/CommunityForensics-DeepfakeDet-ViT-ONNX/resolve/main/onnx/model_quantized.onnx
+# Download the detector once at build time (Detectra, ~44 MB, MIT licence).
+ARG MODEL_URL=https://huggingface.co/Vontra/detectra-v1/resolve/main/model.onnx
 RUN mkdir -p /app/model && python -c "import urllib.request,sys; urllib.request.urlretrieve(sys.argv[1], '/app/model/model.onnx')" "$MODEL_URL"
 
 COPY app ./app

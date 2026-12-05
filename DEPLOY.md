@@ -16,9 +16,9 @@ Do the steps in order. Each one only needs a free account.
    ```
 
 ## Step 1 · Website on GitHub Pages (5 min, free)
-1. Repo → **Settings → Pages → Source: GitHub Actions**.
-2. Repo → **Actions** → "Deploy website" → **Run workflow** (it also runs automatically on every push).
-3. Your site goes live at `https://<you>.github.io/prooflens/`.
+1. Repo → **Settings → Pages → Source: Deploy from a branch → main / (root) → Save**.
+2. Your site goes live at `https://<you>.github.io/prooflens/web/` (the root page redirects there).
+   Every time you upload changed files, it redeploys within a minute or two.
 4. **Sanity check (important, 2 min):** open the site, then
    - drop a photo you took on your phone → it should lean **Real**;
    - drop an image you generated with ChatGPT / Gemini / Midjourney → it should lean **AI**

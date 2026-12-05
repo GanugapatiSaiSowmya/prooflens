@@ -9,7 +9,7 @@ ort.env.wasm.numThreads = globalThis.crossOriginIsolated
   ? Math.min(4, navigator.hardwareConcurrency || 1)
   : 1;
 
-const CACHE_NAME = "prooflens-model-v1";
+const CACHE_NAME = "prooflens-model-v2";
 let sessionPromise = null;
 
 /** Download (once, then cached) and initialise the model. onProgress gets 0..1 or null if unknown. */

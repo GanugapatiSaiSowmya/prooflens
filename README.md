@@ -8,7 +8,7 @@ A private AI-image checker in three parts:
 | `extension/` | Chrome/Edge extension: right-click any image → badge. **Pro:** auto-badges every image | In the user's browser | ₹0 |
 | `api/` | Paid REST API for businesses (upload or image URL) | Your server (Docker) | ₹0, on Render's free plan |
 
-**Detector:** [Community Forensics](https://github.com/JeongsooP/Community-Forensics) ViT-S/384 (Park & Owens, CVPR 2025, MIT licence), trained on images from 4,800+ generators. It uses the int8 ONNX build from `onnx-community` (~37 MB). On top of the model, it scans the file for AI-generator labels (IPTC `trainedAlgorithmicMedia`, Stable Diffusion/ComfyUI settings, Midjourney/DALL-E/Firefly strings) and for C2PA Content Credentials.
+**Detector:** [Detectra](https://huggingface.co/Vontra/detectra-v1) ViT-S/384 (MIT licence), an fp16 ONNX model (~44 MB) built for in-browser use. On top of the model, it scans the file for AI-generator labels (IPTC `trainedAlgorithmicMedia`, Stable Diffusion/ComfyUI settings, Midjourney/DALL-E/Firefly strings) and for C2PA Content Credentials.
 
 👉 **To launch it, follow [DEPLOY.md](DEPLOY.md).**
 

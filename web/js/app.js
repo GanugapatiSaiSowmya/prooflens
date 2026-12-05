@@ -29,7 +29,7 @@ const status = $("modelStatus");
 function setStatus(t) { status.textContent = t; }
 function warmUp() {
   return loadModel((p) => {
-    setStatus(p == null || p >= 1 ? "Preparing detector…" : `Downloading detector… ${Math.round(p * 100)}% (one time, ~37 MB)`);
+    setStatus(p == null || p >= 1 ? "Preparing detector…" : `Downloading detector… ${Math.round(p * 100)}% (one time, ~44 MB)`);
   }).then(() => setStatus("✓ Detector ready, running on your device"))
     .catch((e) => { setStatus(`Couldn't load the detector: ${e.message}. Check your connection and reload.`); throw e; });
 }

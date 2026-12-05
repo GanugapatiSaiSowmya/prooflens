@@ -19,7 +19,7 @@ PRIVATE BY DESIGN
 The detection model runs entirely inside your browser. Your images and browsing are never sent to us.
 
 WHAT IT CHECKS
-• A research-grade detector trained on images from 4,800+ AI generators (Community Forensics, CVPR 2025)
+• A detector trained on modern AI generators (Detectra, MIT licence)
 • Hidden AI labels that tools like ChatGPT, Midjourney, Stable Diffusion and Firefly often leave in files
 • Content Credentials (C2PA)
 
