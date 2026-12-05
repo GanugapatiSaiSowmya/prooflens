@@ -46,7 +46,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 
 // ---------- Pro licence ----------
 async function isPro() {
-  if (!CONFIG.gumroadProductId) return true; // paywall not configured yet
+  if (!CONFIG.paywallEnabled) return true; // paywall not switched on yet
   const { pro } = await chrome.storage.local.get("pro");
   if (!pro?.key) return false;
   // Re-verify at most once a week; trust the cached answer otherwise (works offline).
@@ -57,9 +57,21 @@ async function isPro() {
 }
 
 async function verifyLicense(key) {
+  key = key.trim();
+  if (!key) return false;
+  if (CONFIG.licenseProvider === "dodo") {
+    // Public endpoint, no API key needed: https://docs.dodopayments.com/api-reference/licenses/validate-license
+    const r = await fetch("https://live.dodopayments.com/licenses/validate", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ license_key: key }),
+    });
+    const j = await r.json().catch(() => ({}));
+    return r.ok && j.valid === true;
+  }
   const body = new URLSearchParams({
     product_id: CONFIG.gumroadProductId,
-    license_key: key.trim(),
+    license_key: key,
     increment_uses_count: "false",
   });
   const r = await fetch("https://api.gumroad.com/v2/licenses/verify", { method: "POST", body });
@@ -78,7 +90,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         return detect(msg.url);
       case "get-state": {
         const { autoScan = false, pro } = await chrome.storage.local.get(["autoScan", "pro"]);
-        return { autoScan, pro: await isPro(), hasKey: !!pro?.key, paywall: !!CONFIG.gumroadProductId, config: CONFIG };
+        return { autoScan, pro: await isPro(), hasKey: !!pro?.key, paywall: !!CONFIG.paywallEnabled, config: CONFIG };
       }
       case "set-auto-scan":
         await chrome.storage.local.set({ autoScan: !!msg.value });
