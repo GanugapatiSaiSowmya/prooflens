@@ -14,5 +14,5 @@ export const SITE = {
   chromeStoreUrl: "",
   // Tip jar (Buy Me a Coffee / Ko-fi / Razorpay payment page).
   supportUrl: "",
-  contactEmail: "",
+  contactEmail: "saisowmya2411@gmail.com",
 };
